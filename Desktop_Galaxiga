@@ -1,0 +1,66 @@
+float x, y, w, h, anime; 
+int count, stage;
+
+void setup() {
+  size(500, 600);
+  x = width / 2;
+  y = height - 50;
+  w = x;
+  h = y;
+  anime = 0;
+  stage = 0;
+  count = 0;
+}
+
+void draw() {
+  if (stage == 1) {
+    background(0);
+    fill(255);
+    return;
+  }
+
+  background(200);
+
+  x = mouseX;
+
+  airplane();
+
+  h -= 10;
+  line(w, h, w, h + 10);
+
+  if (h < 0) {
+    w = x;
+    h = y;
+  }
+
+
+  enemy(); 
+  anime += 2;
+
+
+  if (dist(w, h, stage, anime) < 20) {
+    count++;
+    resetEnemy();
+  }
+
+  if (anime > height) {
+    stage = 1; 
+  }
+}
+
+void resetEnemy() {
+  anime = 0;
+  stage = int(random(40, width - 40)); 
+}
+
+void airplane(){
+  line(x,y,x-20,y+20);
+  line(x,y,x+20,y+20);
+  line(x-20,y+20,x+20,y+20);
+}
+
+void enemy(){
+  line(stage, anime, stage - 20, anime - 30);
+  line(stage, anime, stage + 20, anime - 30);
+  line(stage - 20, anime - 30, stage + 20, anime - 30);
+}
